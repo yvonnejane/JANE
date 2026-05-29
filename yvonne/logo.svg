@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <!-- Background with rounded corners -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gearGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Main logo container -->
+  <g filter="url(#shadow)">
+    <!-- Gear icon -->
+    <g transform="translate(20, 20)">
+      <!-- Outer gear ring -->
+      <circle cx="40" cy="40" r="35" fill="url(#gearGradient)" stroke="#667eea" stroke-width="2"/>
+      
+      <!-- Gear teeth -->
+      <rect x="37" y="2" width="6" height="12" rx="2" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="37" y="66" width="6" height="12" rx="2" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="2" y="37" width="12" height="6" rx="2" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="66" y="37" width="12" height="6" rx="2" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      
+      <!-- Diagonal teeth -->
+      <rect x="11" y="11" width="6" height="12" rx="2" transform="rotate(-45 14 17)" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="63" y="11" width="6" height="12" rx="2" transform="rotate(45 66 17)" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="11" y="63" width="6" height="12" rx="2" transform="rotate(45 14 69)" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      <rect x="63" y="63" width="6" height="12" rx="2" transform="rotate(-45 66 69)" fill="url(#gearGradient)" stroke="#667eea" stroke-width="1"/>
+      
+      <!-- Inner circle -->
+      <circle cx="40" cy="40" r="18" fill="none" stroke="#667eea" stroke-width="3"/>
+      <circle cx="40" cy="40" r="8" fill="#667eea"/>
+      
+      <!-- Wrench overlay -->
+      <g transform="translate(28, 28) rotate(45 12 12)">
+        <rect x="8" y="2" width="8" height="20" rx="4" fill="#764ba2"/>
+        <rect x="6" y="18" width="12" height="6" rx="3" fill="#764ba2"/>
+        <circle cx="12" cy="24" r="4" fill="#764ba2"/>
+      </g>
+    </g>
+    
+    <!-- Text section -->
+    <g transform="translate(100, 20)">
+      <!-- Main title -->
+      <text x="0" y="35" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="url(#logoGradient)">YVONNE</text>
+      
+      <!-- Subtitle -->
+      <text x="0" y="55" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#667eea" letter-spacing="2">AUTO PARTS</text>
+      
+      <!-- Tagline -->
+      <text x="0" y="75" font-family="Arial, sans-serif" font-size="10" fill="#888888" letter-spacing="1">Stock Management System</text>
+    </g>
+  </g>
+</svg>

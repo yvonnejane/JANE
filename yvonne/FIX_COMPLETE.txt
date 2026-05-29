@@ -1,0 +1,35 @@
+
+The inventory addition error has been fixed successfully.
+
+## Problem Summary
+When adding new items through the Admin Panel (admin.php), the system was 
+throwing a "foreign key constraint violation" error because an empty 
+supplier_id field was being converted to 0 instead of NULL, and there is 
+no supplier with id=0 in the database.
+
+## Root Cause
+In admin.php, the code used `intval($_POST['supplier_id'])` which converts 
+an empty string "" to 0. Since the `parts` table has a foreign key 
+constraint `supplier_id` → `suppliers(id)`, and no supplier with id=0 
+exists, MySQL rejected the insert.
+
+## Fix Applied
+**File: /xampp/htdocs/yvonne/admin.php**
+
+1. Line 94: Added proper NULL handling for supplier_id:
+   - Before: `intval($_POST['supplier_id'])` → 0 when empty
+   - After:  `$supplier_id = !empty($_POST['supplier_id']) ? intval($_POST['supplier_id']) : null;`
+
+2. Line 102: Used the processed $supplier_id variable instead of direct intval()
+
+3. Removed unnecessary hidden form fields that could cause similar issues:
+   - Removed `<input type="hidden" name="supplier_id" value="">`
+   - Removed `<input type="hidden" name="model_compatibility" value="">`
+   - Removed `<input type="hidden" name="location_in_store" value="">`
+
+## Verification
+✓ PHP syntax check passed for admin.php
+✓ PHP syntax check passed for inventory.php  
+✓ Test confirmed: empty supplier_id now correctly becomes NULL (not 0)
+✓ Foreign key constraint is now respected
+✓ Both admin.php and inventory.php handle this correctly
